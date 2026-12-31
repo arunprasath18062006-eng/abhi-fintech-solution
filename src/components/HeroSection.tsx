@@ -1,5 +1,7 @@
 import { ASSETS, LIGHTBOX_INDEX } from '../data/assets';
 import type { Language } from '../types';
+import { GrowthBadgeFallback } from './FallbackVisuals';
+import { SmartImage } from './SmartImage';
 
 interface HeroSectionProps {
   lang: Language;
@@ -109,13 +111,13 @@ export function HeroSection({ lang, headerHeight, onOpenLightbox }: HeroSectionP
               aria-label="Enlarge ABHI FINTECH SOLUTIONS growth badge"
               className="w-72 h-72 max-w-full sm:w-[400px] sm:h-[400px] lg:w-[480px] lg:h-[480px] xl:w-[540px] xl:h-[540px] rounded-full overflow-hidden border-4 border-surface-container ring-2 ring-secondary/70 shadow-xl bg-surface-container shrink-0 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-secondary transition-transform duration-300 hover:scale-[1.015]"
             >
-              <img
+              <SmartImage
                 src={ASSETS.growthBadge}
                 alt="ABHI FINTECH SOLUTIONS — M. Chandran Financial Planner LIC & Star Health Growth Badge"
-                referrerPolicy="no-referrer"
                 loading="eager"
                 decoding="async"
                 className="w-full h-full object-cover block"
+                fallbackNode={<GrowthBadgeFallback lang={lang} />}
               />
             </button>
           </div>

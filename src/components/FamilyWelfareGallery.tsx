@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   ASSETS,
   FEATURED_GALLERY_ITEM,
@@ -5,11 +6,109 @@ import {
   LIGHTBOX_INDEX,
 } from '../data/assets';
 import type { Language } from '../types';
+import { PosterFallbackCard } from './FallbackVisuals';
 
 interface FamilyWelfareGalleryProps {
   lang: Language;
   headerHeight: number;
   onOpenLightbox: (index: number) => void;
+}
+
+const POSTER_ICONS: Record<string, string> = {
+  'featured-banner': 'family_restroom',
+  'lic-1': 'savings',
+  'lic-2': 'school',
+  'lic-3': 'trending_up',
+  'lic-4': 'verified_user',
+  'lic-5': 'account_balance_wallet',
+  'lic-6': 'assured_workload',
+  'lic-7': 'shield',
+  'lic-8': 'payments',
+  'lic-9': 'auto_stories',
+  'lic-10': 'home',
+  'lic-11': 'workspace_premium',
+  'lic-12': 'diversity_3',
+};
+
+function GalleryImageWithWatermark({
+  src,
+  alt,
+  caption,
+  title,
+  icon,
+  variant = 'card',
+}: {
+  src: string;
+  alt: string;
+  caption: string;
+  title: string;
+  icon: string;
+  variant?: 'featured' | 'card';
+}) {
+  const [posterFailed, setPosterFailed] = useState(false);
+  const [watermarkFailed, setWatermarkFailed] = useState(false);
+
+  if (posterFailed) {
+    return (
+      <PosterFallbackCard
+        title={title}
+        caption={caption}
+        icon={icon}
+        variant={variant}
+      />
+    );
+  }
+
+  return (
+    <div
+      className={`relative overflow-hidden bg-surface-container-low ${
+        variant === 'card'
+          ? 'flex-1 flex items-center justify-center'
+          : ''
+      }`}
+    >
+      <img
+        src={src}
+        alt={alt}
+        referrerPolicy="no-referrer"
+        decoding="async"
+        onError={() => setPosterFailed(true)}
+        className={
+          variant === 'card'
+            ? 'w-full h-auto max-h-[520px] object-contain block'
+            : 'w-full h-auto block'
+        }
+      />
+      {!watermarkFailed && (
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none select-none absolute inset-0 flex flex-col items-center justify-center opacity-20 ${
+            variant === 'featured' ? 'gap-1.5' : 'gap-1'
+          }`}
+        >
+          <img
+            src={ASSETS.advisorAvatar}
+            alt=""
+            referrerPolicy="no-referrer"
+            decoding="async"
+            onError={() => setWatermarkFailed(true)}
+            className={`${
+              variant === 'featured' ? 'w-20 h-20' : 'w-16 h-16'
+            } rounded-full object-cover object-top border border-on-primary/50`}
+          />
+          <span
+            className={`${
+              variant === 'featured'
+                ? 'px-3 text-label-md'
+                : 'px-2.5 text-label-sm'
+            } py-0.5 rounded bg-primary-container/80 text-on-primary font-label tracking-widest tabular-nums`}
+          >
+            9894461855
+          </span>
+        </div>
+      )}
+    </div>
+  );
 }
 
 export function FamilyWelfareGallery({
@@ -75,30 +174,18 @@ export function FamilyWelfareGallery({
             onClick={() => onOpenLightbox(LIGHTBOX_INDEX.featured)}
             className="card-interactive group w-full text-left rounded-xl overflow-hidden border border-outline-variant border-t-4 border-t-secondary bg-surface-container shadow-sm cursor-pointer"
           >
-            <div className="relative overflow-hidden bg-surface-container-low">
-              <img
-                src={FEATURED_GALLERY_ITEM.src}
-                alt={FEATURED_GALLERY_ITEM.alt}
-                referrerPolicy="no-referrer"
-                decoding="async"
-                className="w-full h-auto block"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none select-none absolute inset-0 flex flex-col items-center justify-center gap-1.5 opacity-20"
-              >
-                <img
-                  src={ASSETS.advisorAvatar}
-                  alt=""
-                  referrerPolicy="no-referrer"
-                  decoding="async"
-                  className="w-20 h-20 rounded-full object-cover object-top border border-on-primary/50"
-                />
-                <span className="px-3 py-0.5 rounded bg-primary-container/80 text-on-primary font-label text-label-md tracking-widest tabular-nums">
-                  9894461855
-                </span>
-              </div>
-            </div>
+            <GalleryImageWithWatermark
+              src={FEATURED_GALLERY_ITEM.src}
+              alt={FEATURED_GALLERY_ITEM.alt}
+              caption={FEATURED_GALLERY_ITEM.caption}
+              title={
+                lang === 'ta'
+                  ? FEATURED_GALLERY_ITEM.titleTa ?? FEATURED_GALLERY_ITEM.title
+                  : FEATURED_GALLERY_ITEM.titleEn ?? FEATURED_GALLERY_ITEM.title
+              }
+              icon={POSTER_ICONS[FEATURED_GALLERY_ITEM.id] ?? 'family_restroom'}
+              variant="featured"
+            />
 
             <div className="p-5 flex items-center justify-between gap-4 border-t border-outline-variant">
               <div className="flex flex-col gap-1">
@@ -132,30 +219,14 @@ export function FamilyWelfareGallery({
               onClick={() => onOpenLightbox(LIGHTBOX_INDEX.galleryOffset + idx)}
               className={`card-interactive group w-full h-full text-left rounded-lg overflow-hidden border border-outline-variant border-t-4 ${item.accentBorderClass} bg-surface-container shadow-sm flex flex-col justify-between cursor-pointer`}
             >
-              <div className="relative flex-1 flex items-center justify-center overflow-hidden bg-surface-container-low">
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  referrerPolicy="no-referrer"
-                  decoding="async"
-                  className="w-full h-auto max-h-[520px] object-contain block"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none select-none absolute inset-0 flex flex-col items-center justify-center gap-1 opacity-20"
-                >
-                  <img
-                    src={ASSETS.advisorAvatar}
-                    alt=""
-                    referrerPolicy="no-referrer"
-                    decoding="async"
-                    className="w-16 h-16 rounded-full object-cover object-top border border-on-primary/50"
-                  />
-                  <span className="px-2.5 py-0.5 rounded bg-primary-container/80 text-on-primary font-label text-label-sm tracking-widest tabular-nums">
-                    9894461855
-                  </span>
-                </div>
-              </div>
+              <GalleryImageWithWatermark
+                src={item.src}
+                alt={item.alt}
+                caption={item.caption}
+                title={item.title}
+                icon={POSTER_ICONS[item.id] ?? 'savings'}
+                variant="card"
+              />
 
               <div className="p-4 flex items-center justify-between gap-2 border-t border-outline-variant">
                 <span className="font-label text-label-md font-bold text-primary">

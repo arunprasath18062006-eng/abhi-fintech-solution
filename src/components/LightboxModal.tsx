@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { LightboxItem } from '../types';
+import { PosterFallbackCard } from './FallbackVisuals';
+import { SmartImage } from './SmartImage';
 
 interface LightboxModalProps {
   items: LightboxItem[];
@@ -120,10 +122,9 @@ export function LightboxModal({
             </span>
           </button>
 
-          <img
+          <SmartImage
             src={currentItem.src}
             alt={currentItem.caption || 'Enlarged photo'}
-            referrerPolicy="no-referrer"
             onClick={(e) => {
               e.stopPropagation();
               handleToggleZoom();
@@ -133,6 +134,14 @@ export function LightboxModal({
                 ? 'w-auto max-w-none scale-125 sm:scale-150 origin-center cursor-zoom-out my-8'
                 : 'w-full max-h-[80vh] object-contain cursor-zoom-in'
             }`}
+            fallbackNode={
+              <PosterFallbackCard
+                title="ABHI FINTECH SOLUTIONS — Madurai"
+                caption={currentItem.caption || 'Financial Planning Guide'}
+                icon="verified_user"
+                variant="lightbox"
+              />
+            }
           />
 
           <button

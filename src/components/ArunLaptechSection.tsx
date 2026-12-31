@@ -1,5 +1,7 @@
 import { ASSETS, LIGHTBOX_INDEX } from '../data/assets';
 import type { Language } from '../types';
+import { ArunLaptechLogoFallback } from './FallbackVisuals';
+import { SmartImage } from './SmartImage';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface ArunLaptechSectionProps {
@@ -23,12 +25,12 @@ export function ArunLaptechSection({
         <div className="bg-surface-container border-2 border-azure/40 rounded-xl overflow-hidden shadow-md flex flex-col">
           <div className="px-6 sm:px-8 py-5 bg-primary text-on-primary border-b border-secondary/30 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-4">
-              <img
+              <SmartImage
                 src={ASSETS.arunLaptechLogo}
                 alt="அருண் லேப்டெக் சொல்யூஷன்ஸ் லோகோ"
-                referrerPolicy="no-referrer"
                 decoding="async"
                 className="w-20 h-20 rounded-full object-cover border-2 border-secondary shadow-sm shrink-0"
+                fallbackNode={<ArunLaptechLogoFallback />}
               />
               <div className="flex flex-col gap-1">
                 <h2 className="font-tamil text-headline-md sm:text-headline-lg font-black text-on-primary leading-tight">

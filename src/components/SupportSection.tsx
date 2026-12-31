@@ -1,5 +1,10 @@
 import { ASSETS, LIGHTBOX_INDEX } from '../data/assets';
 import type { Language } from '../types';
+import {
+  AdvisorAvatarFallback,
+  AwardCertificateFallback,
+} from './FallbackVisuals';
+import { SmartImage } from './SmartImage';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface SupportSectionProps {
@@ -47,12 +52,12 @@ export function SupportSection({
                   aria-label="Enlarge M. Chandran portrait"
                   className="w-36 sm:w-44 aspect-[4/5] rounded-xl overflow-hidden border-2 border-accent shadow-md bg-surface-container-low shrink-0 cursor-zoom-in block"
                 >
-                  <img
+                  <SmartImage
                     src={ASSETS.advisorAvatar}
                     alt="M. சந்திரன் — LIC காப்பீட்டு முகவர் & Star Health ஆலோசகர்"
-                    referrerPolicy="no-referrer"
                     decoding="async"
                     className="w-full h-full object-cover object-top"
+                    fallbackNode={<AdvisorAvatarFallback lang={lang} />}
                   />
                 </button>
                 <div className="flex flex-col gap-1.5">
@@ -397,12 +402,12 @@ export function SupportSection({
               aria-label="Enlarge LIC Recognition Award"
               className="p-6 sm:p-8 bg-surface-container-low cursor-zoom-in block w-full"
             >
-              <img
+              <SmartImage
                 src={ASSETS.award}
                 alt="Achievement — Mr. M. Chandran One Day Premium Millionaire LIC Recognition Award"
-                referrerPolicy="no-referrer"
                 decoding="async"
                 className="w-full h-auto rounded-xl object-contain shadow-sm"
+                fallbackNode={<AwardCertificateFallback lang={lang} />}
               />
             </button>
 

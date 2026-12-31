@@ -1,15 +1,36 @@
-import type { GalleryItem } from '../types';
+import abhiFintechEmblem from '../assets/images/abhi_fintech_emblem_1798717131037.jpg';
+import arunLaptechServiceImg from '../assets/images/arun_laptech_service_1798717130307.jpg';
+import heroFamilyBg from '../assets/images/hero_family_bg_1798717130337.jpg';
+import serviceAdvisorGuidanceImg from '../assets/images/service_advisor_guidance_1798717128885.jpg';
+import serviceLifeProtectionImg from '../assets/images/service_life_protection_1798717132454.jpg';
+import starHealthFamilyImg from '../assets/images/star_health_family_1798717131791.jpg';
+import type { GalleryItem, LightboxItem } from '../types';
+
+export const LOCAL_ASSETS = {
+  abhiFintechEmblem,
+  heroFamilyBg,
+  arunLaptechServiceImg,
+  serviceAdvisorGuidanceImg,
+  serviceLifeProtectionImg,
+  starHealthFamilyImg,
+} as const;
 
 export const ASSETS = {
+  // Original Stitch logo URLs (auto-fallback to bundled local emblem/card on unauthenticated devices)
   logo: 'https://lh3.googleusercontent.com/aida/ALJJyrAzORXs1WD-_4EYwzOXPBKqonDNfe-zNZXJBHxJlAMeuWCO0_ZqKdVsn78MIoEVcWjoVWjaHGzUeT1Sj9Dz2yi-a9nEx5Z-mRlKojA4W0Gdnj2HiTXaV6sHunBjq4Al0Uu3C7c4-oFXWHCjfMh79bfHU38FmBEQVeyl1flCwsEaldJmwqoAgjfUWVoXLi33YbvNnRvVIwSBi40AWMut-zZCWfT0PVtj50rYNshcviDwJ0_aULZ6hxPZDZ0',
-  heroBg: 'https://lh3.googleusercontent.com/aida/ALJJyrAgW3xm5KSQTBFNmoLYCiArJjFd5PFhQ4LYePJxwbED5e0P709pErfxHk-MKFmNV4cOAd9tiEYRBtIjlUMwlAM4qT-ELqkb9QbSdTPpKbZsYaAACwpDnZUdBwET19DoKAefoqOs5je_N20uwxlSiakH7iQi9_y1EKlC_XGzKszI4RPJorQSZlz9c4WvFDASRW3kdicDtktqutqqbxioRa3tEci_GyHuBw80IbhnNrPz8uRzx4Ii47qmCQ0',
+  logoFallback: abhiFintechEmblem,
+
+  // Bundled local assets (100% public, zero auth needed, load reliably on every phone & laptop)
+  heroBg: heroFamilyBg,
+  arunLaptechService: arunLaptechServiceImg,
+  serviceAdvisorGuidance: serviceAdvisorGuidanceImg,
+  serviceLifeProtection: serviceLifeProtectionImg,
+  starHealthFamily: starHealthFamilyImg,
+
+  // Personal / custom Stitch assets (show original when signed in, crisp branded card on public/mobile)
   growthBadge: 'https://lh3.googleusercontent.com/aida/ALJJyrBZMp4Eybj7pBQC5QTU5z-WBpbAUqUQ36y1Ktz7zmfVVVPPBj93leg4X5NjNLoQQdDG7lpfzFONHekDKn66x6VNGsa0qVYMJSuWPbtJgrh1_qo7DoeljUpvIkh15fEZnY56veVi2CwYPgBvsNzf6lEjZ5ssbc9tcmq0E9dgApUSZpQtXCTgtnNpVih2-rgj7kOx2pxQ-ySx5wBEWJ15PN0gTqNp_xpbRf6TRyq2ADBVeUtM_wu4kbAM0pAP',
   advisorAvatar: 'https://lh3.googleusercontent.com/aida/ALJJyrAFijbTDVdNHNPJBapMdVu2SFxPjztiM9iUTHhYUhLXV5OeJODge2-ZXFILcZEX7zzy3NCDj0WRBPF99CWtYmpPu5-3IaJAgeHeyLh_gxiUIFY3ATX8hQekC5En2HtaFkXff_5VGoIkSITRWPos39KvwvsBoK9-nKh2_T9Tp56mwbU_GWAHM3mPEm272JgLL1dUdPKq11jlf6L1YQYPO61UFVx2EQhXPTNxJ9cyD-pe3zMG_EEjVCpJWEA',
   arunLaptechLogo: 'https://lh3.googleusercontent.com/aida/ALJJyrCotKHmVqVUa2zEu6PmL2atk64uwjhJrqm09L2Nn_mQKTji_hdGu35pRM4Yxosvo9yFjSwSefktjRbnjk8GVnDsRnX4iBS_bF4GT5uIGv3hJghmRImaHtSAfzZV6Hm_uT5U8qdDhYsEtujp8ecX2eHT1hM0FrEU2GKqgheOgdDOSKNGVeI6ihUabjKoBaxya1L9v8s4Qq2O_HQWxCJSeFA7ToZ0vKNzC045waQZwrmfM3dWj4y2ibh-DEcbkxOWuzZMDA',
-  arunLaptechService: 'https://lh3.googleusercontent.com/aida/ALJJyrAu893tte3ZdxrVmwwB99oVjCzQDMZmTr1ucaEwBTg3f8dFnevSomTfdnLbZMu34rE0z5JSniuT2MUgQx87wnA6PQPwlt5j_yXeshIW6-6L3pKYqAQ0H79WmV_l535AxV5fW2wGIPSPzCW69n4O130LfxNmObwvItn8js18nxDw9vpBUcKVPq_9kbBylnLFjjCuNmVIQ2BtrkHcC2SbTxL9yOOq6TijtosK_JQfdyl3mo9XtfEYkX_pYZ6mpscAPw',
-  serviceAdvisorGuidance: 'https://lh3.googleusercontent.com/aida/ALJJyrDP95pp2FjEAEbHpj870FGM8UWkp98j4PXbMruj-88r1kcTFmKeU57VhTmXs0bv8zEmUhGbiUtmVorsemoxMci6tdDOoGHnvQvLna-ysswRxY3o58y9Sd1MPekT3qZ3Hm8LLCYq_1PNfhVUv0AOQwjh_05aWVJ6eehEoOycv705uoPtszjh3KWfUbo9TxMF_CPC-JRb0fgQQ2Oj1wUfv2IVqzTcrLfto6-vLpr3Ydzy7R5D5jmiEJzmFWjtq6uedgM-z74',
-  serviceLifeProtection: 'https://lh3.googleusercontent.com/aida/ALJJyrC3k4bhvxzM6Knge_O1vc89jOrJsDeiqoYd0kwdf0mxgadrRqN4Le0Dp50k4Rl1MKiehHsLzN5vb7QxscGKaxPryMx0KAnmzQutrW-FimUZJQ_MXQ_xoTr10UCmzqRddT5bh-Y4oEjFiKFcMaWsF5x5oC6D8bxDgiRM6E7s2l-dBjSA6xFHR2Wx-g4CJslV6qiT1RIQrYhEzUGDhOhTQF2j5j2v7z7S2AAWjcY2I0-t3IesUe7ZWRBC_RdAiYdSD8uyfQ',
-  starHealthFamily: 'https://lh3.googleusercontent.com/aida/ALJJyrA-MrXndyi0NwG-v8DA1eI1e_7oNr20ePD1qANZHV6Absxm3i5y5m51UY6M1L2XyA-3I5IzSRElfO2epIaUjei0xpHRAHWj_fpJ8chsyIcrK_mxnx-7Glk4SaA7Mwdei6yryLg4csyYlzOLYwZVvv4uKKwEQMFE6FK0Bqe-lom8Wvw7j30SQqHMgbz8Y2iz8nYuyOUXgOZmkuwK-_bSw1FFtpDfMRTPwYw38SQ_vpPjEQ55i_pQ2_lTHO3aMZo',
   award: 'https://lh3.googleusercontent.com/aida/ALJJyrCMW8gddMFOO5IegE5DbsUFtJtawtlzgbJkKd5yB04BBxmV6SxbwMN5TXhU2hXiWuWqNWMO_S-9iCd1hdC5PEP7_149WGOtAtvGjvUlyQVoYIbBBs-gE6dvWP4mz5QttqzxvKF-kRptrSmJVjbkpjvjSl1NiOjhmJ9Mns7G2vK7cKgC4vToApCrGs2Jp5HBPvrkGaMg9u5-6Sd5sPM6rAgtIRBTEonUhNu89YcYApiG0scpK7R5IuiricA',
 } as const;
 
@@ -139,7 +160,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
 ];
 
-export const ALL_LIGHTBOX_ITEMS = [
+export const ALL_LIGHTBOX_ITEMS: LightboxItem[] = [
   { src: FEATURED_GALLERY_ITEM.src, caption: FEATURED_GALLERY_ITEM.caption },
   ...GALLERY_ITEMS.map((item) => ({ src: item.src, caption: item.caption })),
   {
