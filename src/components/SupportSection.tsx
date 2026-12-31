@@ -46,12 +46,12 @@ export function SupportSection({
 
           <div className="p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
             <div className="lg:col-span-5 flex flex-col justify-between gap-6">
-              <div className="flex items-center gap-5">
+              <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
                 <button
                   type="button"
                   onClick={() => onOpenLightbox(LIGHTBOX_INDEX.advisorAvatar)}
                   aria-label="Enlarge M. Chandran portrait"
-                  className="w-36 sm:w-44 aspect-[4/5] rounded-xl overflow-hidden border-2 border-accent shadow-md bg-surface-container-low shrink-0 cursor-zoom-in block"
+                  className="w-40 sm:w-44 aspect-[4/5] rounded-xl overflow-hidden border-2 border-accent shadow-md bg-surface-container-low shrink-0 cursor-zoom-in block"
                 >
                   <SmartImage
                     src={ASSETS.advisorAvatar}
@@ -61,7 +61,7 @@ export function SupportSection({
                     fallbackNode={<AdvisorAvatarFallback lang={lang} />}
                   />
                 </button>
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-1.5 items-center sm:items-start">
                   <h4 className="font-display text-title-lg sm:text-headline-sm font-black text-primary leading-tight">
                     <strong>
                       {lang === 'ta'
@@ -419,7 +419,7 @@ export function SupportSection({
               type="button"
               onClick={() => onOpenLightbox(LIGHTBOX_INDEX.award)}
               aria-label="Enlarge LIC Recognition Award"
-              className="p-6 sm:p-8 bg-surface-container-low cursor-zoom-in block w-full"
+              className="p-4 sm:p-8 bg-surface-container-low cursor-zoom-in block w-full"
             >
               <SmartImage
                 src={ASSETS.award}

@@ -86,7 +86,7 @@ export function SiteHeader({
                 alt="ABHI FINTECH SOLUTIONS logo"
                 loading="eager"
                 decoding="async"
-                className="w-16 h-16 sm:w-24 sm:h-24 lg:w-24 lg:h-24 xl:w-[104px] xl:h-[104px] rounded-full bg-surface-container p-1 object-contain border-[3px] border-primary ring-2 ring-secondary/75 ring-offset-2 ring-offset-primary-container shadow-lg shrink-0"
+                className="w-[72px] h-[72px] sm:w-24 sm:h-24 lg:w-24 lg:h-24 xl:w-[104px] xl:h-[104px] rounded-full bg-white p-1.5 object-contain border-[3px] border-primary ring-2 ring-secondary/75 ring-offset-2 ring-offset-primary-container shadow-lg shrink-0"
                 fallbackNode={<HeaderLogoFallback />}
               />
             </a>

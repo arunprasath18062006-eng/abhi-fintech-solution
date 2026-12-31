@@ -108,7 +108,7 @@ export function ContactFooter({ lang, headerHeight }: ContactFooterProps) {
           <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch pt-2">
             <a
               href="tel:9894461855"
-              className="w-full inline-flex items-center justify-center gap-3 sm:gap-4 px-5 py-4 sm:py-5 rounded-2xl bg-white text-primary border-2 border-[#B91C1C] shadow-md font-outfit text-[clamp(1.75rem,4.6vw,3.75rem)] font-black tracking-[0.03em] leading-none tabular-nums whitespace-nowrap hover:bg-secondary hover:text-on-secondary transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2.5 sm:gap-4 px-4 sm:px-5 py-4 sm:py-5 rounded-2xl bg-white text-primary border-2 border-[#B91C1C] shadow-md font-outfit text-[clamp(1.45rem,5.2vw,3.75rem)] font-black tracking-[0.03em] leading-none tabular-nums whitespace-nowrap hover:bg-secondary hover:text-on-secondary transition-colors"
             >
               <svg
                 className="w-[0.95em] h-[0.95em] shrink-0 text-primary"
@@ -131,7 +131,7 @@ export function ContactFooter({ lang, headerHeight }: ContactFooterProps) {
               href="https://wa.me/918883816671"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-3 sm:gap-4 px-5 py-4 sm:py-5 rounded-2xl bg-white text-[#065F46] border-2 border-[#B91C1C] shadow-md font-outfit text-[clamp(1.75rem,4.6vw,3.75rem)] font-black tracking-[0.03em] leading-none tabular-nums whitespace-nowrap hover:bg-emerald hover:text-on-emerald transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2.5 sm:gap-4 px-4 sm:px-5 py-4 sm:py-5 rounded-2xl bg-white text-[#065F46] border-2 border-[#B91C1C] shadow-md font-outfit text-[clamp(1.45rem,5.2vw,3.75rem)] font-black tracking-[0.03em] leading-none tabular-nums whitespace-nowrap hover:bg-emerald hover:text-on-emerald transition-colors"
             >
               <WhatsAppIcon className="w-[0.95em] h-[0.95em] shrink-0 fill-current text-[#059669]" />
               <span>

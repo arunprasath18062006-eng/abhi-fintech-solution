@@ -70,7 +70,7 @@ function GalleryImageWithWatermark({
       <img
         src={src}
         alt={alt}
-        referrerPolicy="no-referrer"
+        loading={variant === 'featured' ? 'eager' : 'lazy'}
         decoding="async"
         onError={() => setPosterFailed(true)}
         className={
@@ -89,18 +89,18 @@ function GalleryImageWithWatermark({
           <img
             src={ASSETS.advisorAvatar}
             alt=""
-            referrerPolicy="no-referrer"
+            loading="lazy"
             decoding="async"
             onError={() => setWatermarkFailed(true)}
             className={`${
-              variant === 'featured' ? 'w-20 h-20' : 'w-16 h-16'
+              variant === 'featured' ? 'w-14 h-14 sm:w-20 sm:h-20' : 'w-12 h-12 sm:w-16 sm:h-16'
             } rounded-full object-cover object-top border border-on-primary/50`}
           />
           <span
             className={`${
               variant === 'featured'
-                ? 'px-3 text-label-md'
-                : 'px-2.5 text-label-sm'
+                ? 'px-2.5 sm:px-3 text-label-sm sm:text-label-md'
+                : 'px-2 sm:px-2.5 text-[11px] sm:text-label-sm'
             } py-0.5 rounded bg-primary-container/80 text-on-primary font-label tracking-widest tabular-nums`}
           >
             9894461855
@@ -187,7 +187,7 @@ export function FamilyWelfareGallery({
               variant="featured"
             />
 
-            <div className="p-5 flex items-center justify-between gap-4 border-t border-outline-variant">
+            <div className="p-4 sm:p-5 flex items-center justify-between gap-4 border-t border-outline-variant">
               <div className="flex flex-col gap-1">
                 <span className="self-start px-3 py-0.5 rounded-full bg-gold-tint text-on-gold-tint font-label text-label-sm uppercase tracking-wider">
                   {lang === 'ta'

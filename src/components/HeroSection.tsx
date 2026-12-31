@@ -16,13 +16,13 @@ export function HeroSection({ lang, headerHeight, onOpenLightbox }: HeroSectionP
       className="relative flex items-center py-11 lg:py-[60px] bg-gradient-to-br from-primary/95 via-azure/90 to-primary-container/95 text-on-primary border-b-2 border-secondary/60 overflow-hidden"
       style={{ scrollMarginTop: `${headerHeight}px` }}
     >
-      <div className="absolute inset-0 opacity-[0.12] mix-blend-luminosity pointer-events-none overflow-hidden flex items-center justify-center">
+      <div className="absolute inset-0 opacity-[0.20] sm:opacity-[0.16] mix-blend-luminosity pointer-events-none overflow-hidden flex items-center justify-center">
         <SmartImage
           src={ASSETS.heroBg}
           alt="LIC Life Insurance Corporation family protection and financial planning banner"
           loading="eager"
           decoding="async"
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-cover object-top sm:object-center"
           fallbackNode={<div className="w-full h-full" aria-hidden="true" />}
         />
       </div>
@@ -109,14 +109,14 @@ export function HeroSection({ lang, headerHeight, onOpenLightbox }: HeroSectionP
               type="button"
               onClick={() => onOpenLightbox(LIGHTBOX_INDEX.growthBadge)}
               aria-label="Enlarge ABHI FINTECH SOLUTIONS growth badge"
-              className="w-72 h-72 max-w-full sm:w-[400px] sm:h-[400px] lg:w-[480px] lg:h-[480px] xl:w-[540px] xl:h-[540px] rounded-full overflow-hidden border-4 border-surface-container ring-2 ring-secondary/70 shadow-xl bg-surface-container shrink-0 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-secondary transition-transform duration-300 hover:scale-[1.015]"
+              className="w-[min(320px,calc(100vw-2rem))] aspect-square sm:w-[400px] sm:h-[400px] lg:w-[480px] lg:h-[480px] xl:w-[540px] xl:h-[540px] rounded-full overflow-hidden border-4 border-surface-container ring-2 ring-secondary/70 shadow-xl bg-primary-container shrink-0 cursor-zoom-in focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-secondary transition-transform duration-300 hover:scale-[1.015]"
             >
               <SmartImage
                 src={ASSETS.growthBadge}
                 alt="ABHI FINTECH SOLUTIONS — M. Chandran Financial Planner LIC & Star Health Growth Badge"
                 loading="eager"
                 decoding="async"
-                className="w-full h-full object-cover block"
+                className="w-full h-full object-cover object-center block"
                 fallbackNode={<GrowthBadgeFallback lang={lang} />}
               />
             </button>
