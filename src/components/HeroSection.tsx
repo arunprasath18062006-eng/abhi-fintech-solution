@@ -17,13 +17,13 @@ export function HeroSection({ lang, headerHeight, onOpenLightbox }: HeroSectionP
       style={{ scrollMarginTop: `${headerHeight}px` }}
     >
       <div className="absolute inset-0 opacity-[0.12] mix-blend-luminosity pointer-events-none overflow-hidden flex items-center justify-center">
-        <img
+        <SmartImage
           src={ASSETS.heroBg}
           alt="LIC Life Insurance Corporation family protection and financial planning banner"
-          referrerPolicy="no-referrer"
           loading="eager"
           decoding="async"
           className="w-full h-full object-cover object-center"
+          fallbackNode={<div className="w-full h-full" aria-hidden="true" />}
         />
       </div>
 

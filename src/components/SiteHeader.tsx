@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ASSETS } from '../data/assets';
 import type { Language } from '../types';
+import { HeaderLogoFallback } from './FallbackVisuals';
 import { SmartImage } from './SmartImage';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
@@ -82,11 +83,11 @@ export function SiteHeader({
             >
               <SmartImage
                 src={ASSETS.logo}
-                fallbackSrc={ASSETS.logoFallback}
                 alt="ABHI FINTECH SOLUTIONS logo"
                 loading="eager"
                 decoding="async"
                 className="w-16 h-16 sm:w-24 sm:h-24 lg:w-24 lg:h-24 xl:w-[104px] xl:h-[104px] rounded-full bg-surface-container p-1 object-contain border-[3px] border-primary ring-2 ring-secondary/75 ring-offset-2 ring-offset-primary-container shadow-lg shrink-0"
+                fallbackNode={<HeaderLogoFallback />}
               />
             </a>
 

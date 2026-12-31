@@ -3,6 +3,7 @@ import type { Language } from '../types';
 import {
   AdvisorAvatarFallback,
   AwardCertificateFallback,
+  ServicePhotoFallback,
 } from './FallbackVisuals';
 import { SmartImage } from './SmartImage';
 import { WhatsAppIcon } from './WhatsAppIcon';
@@ -226,12 +227,18 @@ export function SupportSection({
                   className="rounded-xl overflow-hidden border border-outline-variant bg-surface-container-low shadow-sm flex flex-col cursor-zoom-in text-left"
                 >
                   <div className="aspect-[16/10] w-full overflow-hidden bg-surface-container">
-                    <img
+                    <SmartImage
                       src={ASSETS.serviceAdvisorGuidance}
                       alt="குடும்ப நிதி ஆலோசனை"
-                      referrerPolicy="no-referrer"
                       decoding="async"
                       className="w-full h-full object-cover"
+                      fallbackNode={
+                        <ServicePhotoFallback
+                          icon="support_agent"
+                          label={lang === 'ta' ? 'குடும்ப ஆலோசனை' : 'Family Advisory'}
+                          gradient="from-primary via-azure to-primary-container"
+                        />
+                      }
                     />
                   </div>
                   <div className="w-full px-3 py-2 text-center font-tamil text-label-md font-extrabold text-primary border-t border-outline-variant">
@@ -245,12 +252,18 @@ export function SupportSection({
                   className="rounded-xl overflow-hidden border border-outline-variant bg-surface-container-low shadow-sm flex flex-col cursor-zoom-in text-left"
                 >
                   <div className="aspect-[16/10] w-full overflow-hidden bg-surface-container">
-                    <img
+                    <SmartImage
                       src={ASSETS.serviceLifeProtection}
                       alt="வாழ்நாள் பாதுகாப்பு"
-                      referrerPolicy="no-referrer"
                       decoding="async"
                       className="w-full h-full object-cover"
+                      fallbackNode={
+                        <ServicePhotoFallback
+                          icon="verified_user"
+                          label={lang === 'ta' ? 'வாழ்நாள் பாதுகாப்பு' : 'Life Protection'}
+                          gradient="from-indigo via-primary to-primary-container"
+                        />
+                      }
                     />
                   </div>
                   <div className="w-full px-3 py-2 text-center font-tamil text-label-md font-extrabold text-primary border-t border-outline-variant">
@@ -264,12 +277,18 @@ export function SupportSection({
                   className="rounded-xl overflow-hidden border border-outline-variant bg-surface-container-low shadow-sm flex flex-col cursor-zoom-in text-left"
                 >
                   <div className="aspect-[16/10] w-full overflow-hidden bg-surface-container">
-                    <img
+                    <SmartImage
                       src={ASSETS.starHealthFamily}
                       alt="மருத்துவக் காப்பீடு"
-                      referrerPolicy="no-referrer"
                       decoding="async"
                       className="w-full h-full object-cover"
+                      fallbackNode={
+                        <ServicePhotoFallback
+                          icon="health_and_safety"
+                          label={lang === 'ta' ? 'மருத்துவக் காப்பீடு' : 'Health Cover'}
+                          gradient="from-emerald via-[#047857] to-primary-container"
+                        />
+                      }
                     />
                   </div>
                   <div className="w-full px-3 py-2 text-center font-tamil text-label-md font-extrabold text-primary border-t border-outline-variant">

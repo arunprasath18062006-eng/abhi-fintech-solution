@@ -1,15 +1,28 @@
-import { LOCAL_ASSETS } from '../data/assets';
 import type { Language } from '../types';
+
+export function HeaderLogoFallback() {
+  return (
+    <div
+      className="w-16 h-16 sm:w-24 sm:h-24 lg:w-24 lg:h-24 xl:w-[104px] xl:h-[104px] rounded-full bg-surface-container border-[3px] border-primary ring-2 ring-secondary/75 ring-offset-2 ring-offset-primary-container shadow-lg shrink-0 flex flex-col items-center justify-center text-primary select-none"
+      aria-label="ABHI FINTECH SOLUTIONS emblem"
+    >
+      <span className="font-outfit text-lg sm:text-3xl font-black leading-none tracking-tight text-primary">
+        AF
+      </span>
+      <span className="w-8 sm:w-12 h-0.5 bg-secondary rounded-full my-0.5 sm:my-1" />
+      <span className="font-outfit text-[8px] sm:text-[10px] font-black tracking-widest text-primary uppercase leading-none">
+        FINTECH
+      </span>
+    </div>
+  );
+}
 
 export function GrowthBadgeFallback({ lang }: { lang: Language }) {
   return (
     <div className="w-full h-full bg-gradient-to-br from-primary-container via-primary to-azure flex flex-col items-center justify-center text-center p-6 sm:p-10 text-on-primary relative overflow-hidden">
-      <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-white p-1.5 border-2 border-secondary shadow-lg mb-3 sm:mb-4">
-        <img
-          src={LOCAL_ASSETS.abhiFintechEmblem}
-          alt="ABHI FINTECH emblem"
-          className="w-full h-full object-contain rounded-full"
-        />
+      <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-white border-2 border-secondary shadow-lg mb-3 sm:mb-4 flex flex-col items-center justify-center text-primary">
+        <span className="font-outfit text-2xl sm:text-4xl font-black leading-none">AF</span>
+        <span className="w-10 h-0.5 bg-secondary rounded-full mt-1" />
       </div>
       <span className="font-outfit text-sm sm:text-xl lg:text-2xl font-black tracking-wide text-secondary">
         {lang === 'ta' ? 'அபி ஃபின்டெக்' : 'ABHI FINTECH'}
@@ -55,6 +68,33 @@ export function AdvisorAvatarFallback({ lang }: { lang: Language }) {
       </span>
       <span className="text-label-sm font-semibold text-gold-tint">
         LIC • Star Health
+      </span>
+    </div>
+  );
+}
+
+export function ServicePhotoFallback({
+  icon,
+  label,
+  gradient = 'from-primary via-azure to-primary-container',
+  className = 'w-full h-full min-h-[140px]',
+}: {
+  icon: string;
+  label: string;
+  gradient?: string;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`${className} bg-gradient-to-br ${gradient} text-on-primary flex flex-col items-center justify-center text-center p-5 gap-2.5`}
+    >
+      <span className="w-12 h-12 rounded-xl bg-white/15 border border-secondary/50 flex items-center justify-center">
+        <span className="material-symbols-outlined text-headline-md text-secondary" aria-hidden="true">
+          {icon}
+        </span>
+      </span>
+      <span className="font-tamil text-label-lg font-extrabold leading-snug">
+        {label}
       </span>
     </div>
   );

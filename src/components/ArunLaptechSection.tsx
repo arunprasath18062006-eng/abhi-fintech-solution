@@ -1,6 +1,9 @@
 import { ASSETS, LIGHTBOX_INDEX } from '../data/assets';
 import type { Language } from '../types';
-import { ArunLaptechLogoFallback } from './FallbackVisuals';
+import {
+  ArunLaptechLogoFallback,
+  ServicePhotoFallback,
+} from './FallbackVisuals';
 import { SmartImage } from './SmartImage';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
@@ -60,12 +63,23 @@ export function ArunLaptechSection({
                 aria-label="Enlarge Arun LapTech service image"
                 className="flex-1 rounded-xl overflow-hidden border border-outline-variant bg-surface-container-low shadow-sm cursor-zoom-in block w-full text-left"
               >
-                <img
+                <SmartImage
                   src={ASSETS.arunLaptechService}
                   alt="அருண் லேப்டெக் சொல்யூஷன்ஸ் — கணினி, மடிக்கணினி பழுதுபார்ப்பு மற்றும் நெட்வொர்க்கிங் சேவை"
-                  referrerPolicy="no-referrer"
                   decoding="async"
                   className="w-full h-full min-h-[260px] object-cover block"
+                  fallbackNode={
+                    <ServicePhotoFallback
+                      icon="build_circle"
+                      label={
+                        lang === 'ta'
+                          ? 'கணினி, மடிக்கணினி & நெட்வொர்க்கிங் சேவை'
+                          : 'Desktop, Laptop & Networking Service'
+                      }
+                      gradient="from-azure via-indigo to-primary-container"
+                      className="w-full h-full min-h-[260px]"
+                    />
+                  }
                 />
               </button>
 
