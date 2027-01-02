@@ -1,21 +1,20 @@
 import type { GalleryItem, LightboxItem } from '../types';
 
 /**
- * Local public assets for the 18 uploaded original images (served same-origin
+ * Local public assets for the 20 uploaded original images (served same-origin
  * from /assets/aistudio/ on both phones and laptops with zero auth cookies).
  *
- * The 5 remaining slots (arunLaptechLogo, arunLaptechService,
- * serviceAdvisorGuidance, serviceLifeProtection, starHealthFamily) were not
- * included in the upload batch, so they retain their original Stitch URLs with
- * resilient inline fallbacks until uploaded.
+ * The 3 remaining slots (serviceAdvisorGuidance, serviceLifeProtection,
+ * starHealthFamily) were not included in the upload batches, so they retain
+ * their original Stitch URLs with resilient inline fallbacks until uploaded.
  */
 export const ASSETS = {
   logo: '/assets/aistudio/Abhi_Fintech_Solutions_Logo_d6e95ad6.png',
   heroBg: '/assets/aistudio/Stay_Updated_on_Your_LIC_Policy_Status_with_These_Simple_Steps_ba32c006.png',
   growthBadge: '/assets/aistudio/ABHI_Fintech_Solutions_Growth_Badge_18f3f3e4.png',
   advisorAvatar: '/assets/aistudio/about__d80b5876.jpeg',
-  arunLaptechLogo: 'https://lh3.googleusercontent.com/aida/ALJJyrCotKHmVqVUa2zEu6PmL2atk64uwjhJrqm09L2Nn_mQKTji_hdGu35pRM4Yxosvo9yFjSwSefktjRbnjk8GVnDsRnX4iBS_bF4GT5uIGv3hJghmRImaHtSAfzZV6Hm_uT5U8qdDhYsEtujp8ecX2eHT1hM0FrEU2GKqgheOgdDOSKNGVeI6ihUabjKoBaxya1L9v8s4Qq2O_HQWxCJSeFA7ToZ0vKNzC045waQZwrmfM3dWj4y2ibh-DEcbkxOWuzZMDA',
-  arunLaptechService: 'https://lh3.googleusercontent.com/aida/ALJJyrAu893tte3ZdxrVmwwB99oVjCzQDMZmTr1ucaEwBTg3f8dFnevSomTfdnLbZMu34rE0z5JSniuT2MUgQx87wnA6PQPwlt5j_yXeshIW6-6L3pKYqAQ0H79WmV_l535AxV5fW2wGIPSPzCW69n4O130LfxNmObwvItn8js18nxDw9vpBUcKVPq_9kbBylnLFjjCuNmVIQ2BtrkHcC2SbTxL9yOOq6TijtosK_JQfdyl3mo9XtfEYkX_pYZ6mpscAPw',
+  arunLaptechLogo: '/assets/aistudio/lap_657ef7e3.jpeg',
+  arunLaptechService: '/assets/aistudio/1140466305665045743_1bcd1406.jfif',
   serviceAdvisorGuidance: 'https://lh3.googleusercontent.com/aida/ALJJyrDP95pp2FjEAEbHpj870FGM8UWkp98j4PXbMruj-88r1kcTFmKeU57VhTmXs0bv8zEmUhGbiUtmVorsemoxMci6tdDOoGHnvQvLna-ysswRxY3o58y9Sd1MPekT3qZ3Hm8LLCYq_1PNfhVUv0AOQwjh_05aWVJ6eehEoOycv705uoPtszjh3KWfUbo9TxMF_CPC-JRb0fgQQ2Oj1wUfv2IVqzTcrLfto6-vLpr3Ydzy7R5D5jmiEJzmFWjtq6uedgM-z74',
   serviceLifeProtection: 'https://lh3.googleusercontent.com/aida/ALJJyrC3k4bhvxzM6Knge_O1vc89jOrJsDeiqoYd0kwdf0mxgadrRqN4Le0Dp50k4Rl1MKiehHsLzN5vb7QxscGKaxPryMx0KAnmzQutrW-FimUZJQ_MXQ_xoTr10UCmzqRddT5bh-Y4oEjFiKFcMaWsF5x5oC6D8bxDgiRM6E7s2l-dBjSA6xFHR2Wx-g4CJslV6qiT1RIQrYhEzUGDhOhTQF2j5j2v7z7S2AAWjcY2I0-t3IesUe7ZWRBC_RdAiYdSD8uyfQ',
   starHealthFamily: 'https://lh3.googleusercontent.com/aida/ALJJyrA-MrXndyi0NwG-v8DA1eI1e_7oNr20ePD1qANZHV6Absxm3i5y5m51UY6M1L2XyA-3I5IzSRElfO2epIaUjei0xpHRAHWj_fpJ8chsyIcrK_mxnx-7Glk4SaA7Mwdei6yryLg4csyYlzOLYwZVvv4uKKwEQMFE6FK0Bqe-lom8Wvw7j30SQqHMgbz8Y2iz8nYuyOUXgOZmkuwK-_bSw1FFtpDfMRTPwYw38SQ_vpPjEQ55i_pQ2_lTHO3aMZo',

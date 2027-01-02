@@ -32,7 +32,7 @@ export function ArunLaptechSection({
                 src={ASSETS.arunLaptechLogo}
                 alt="அருண் லேப்டெக் சொல்யூஷன்ஸ் லோகோ"
                 decoding="async"
-                className="w-20 h-20 rounded-full object-cover border-2 border-secondary shadow-sm shrink-0"
+                className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover object-[50%_57.2%] bg-primary-container border-2 border-secondary shadow-sm shrink-0"
                 fallbackNode={<ArunLaptechLogoFallback />}
               />
               <div className="flex flex-col gap-1">
@@ -61,13 +61,13 @@ export function ArunLaptechSection({
                 type="button"
                 onClick={() => onOpenLightbox(LIGHTBOX_INDEX.arunLaptechService)}
                 aria-label="Enlarge Arun LapTech service image"
-                className="flex-1 rounded-xl overflow-hidden border border-outline-variant bg-surface-container-low shadow-sm cursor-zoom-in block w-full text-left"
+                className="flex-1 rounded-xl overflow-hidden border border-outline-variant bg-[#F4F7FC] shadow-sm cursor-zoom-in flex items-center justify-center w-full text-left"
               >
                 <SmartImage
                   src={ASSETS.arunLaptechService}
                   alt="அருண் லேப்டெக் சொல்யூஷன்ஸ் — கணினி, மடிக்கணினி பழுதுபார்ப்பு மற்றும் நெட்வொர்க்கிங் சேவை"
                   decoding="async"
-                  className="w-full h-full min-h-[260px] object-cover block"
+                  className="w-full h-auto max-h-[600px] object-contain mx-auto block"
                   fallbackNode={
                     <ServicePhotoFallback
                       icon="build_circle"
